@@ -141,3 +141,178 @@
     animation: none;
   }
 }
+
+/* Slim frosted player. The glass is the bar itself, sitting in the empty
+   blue water at the bottom-right. */
+.track-player {
+  position: fixed;
+  z-index: 20;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: min(540px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 18px;
+  color: #fff;
+  background: rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.42);
+  box-shadow:
+    0 10px 28px rgb(3 8 50 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.48);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+}
+
+.track-player__art {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.track-player__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-player__title {
+  margin: 0 0 6px;
+  font-family: var(--font-label);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-player__scrub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.track-player__time {
+  flex: none;
+  min-width: 28px;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.track-player__time--end {
+  text-align: right;
+}
+
+.track-player__range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.track-player__range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #fff var(--p, 0%), rgb(255 255 255 / 0.38) var(--p, 0%));
+}
+
+.track-player__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -3.5px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.track-player__range::-moz-range-track {
+  height: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(to right, #fff var(--p, 0%), rgb(255 255 255 / 0.38) var(--p, 0%));
+}
+
+.track-player__range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.track-player__controls {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  margin-left: 4px;
+}
+
+.track-player__btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.track-player__btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.track-player__btn--play svg {
+  width: 18px;
+  height: 18px;
+}
+
+.track-player__btn:hover {
+  opacity: 0.72;
+}
+
+.track-player__audio {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 1200px) {
+  .track-player {
+    right: 28px;
+    bottom: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .track-player {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(540px, calc(100vw - 24px));
+    gap: 10px;
+    padding: 7px 10px 7px 7px;
+  }
+  .track-player__art {
+    width: 44px;
+    height: 44px;
+  }
+}
