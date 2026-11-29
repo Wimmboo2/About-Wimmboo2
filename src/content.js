@@ -130,18 +130,19 @@ export const about = {
   // PLACEHOLDER: the intro, one entry per paragraph (the first one is shown bigger)
   intro: [
     'hi, im Wimmboo',
-    'i like AI, ML(machine learning), web dev',
-    'and i LOVE games, and music'
+    'i like coding(mostly web dev for now)',
+    'and i LOVE games(story,competitive), and music',
+    'i mostly play rocket league rn',
+    'i also like aviation'
   ],
 
   // PLACEHOLDER: 3-4 short facts (each one is a line)
   facts: [
     { title: 'Favorite game', text: 'Persona 3 Reload (obviously)' },
-    { title: 'Fun fact', text: 'i finish p5r 3 times (2ng+ n 1st playthrough)' },
   ],
 
   // PLACEHOLDER: shown at the very bottom, in this order
   gameOst: { label: 'Game OST playlist', url: 'https://music.apple.com/id/playlist/castor/pl.u-GgA5klafoJ202lq' },
   nonGameOst: { label: 'Non-Game OST playlist', url: 'https://music.apple.com/id/playlist/caesar/pl.u-jV8908VCDrB9BkY' },
-  discord: '@wimmboo',
+  Discord: '@wimmboo',
 }
