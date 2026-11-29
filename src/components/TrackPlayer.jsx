@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const TRACK_SRC = '/11.%20Memories%20Of%20You%20-Reload-.mp3'
-const TITLE = 'memories of you'
+const TITLE = 'Memories Of You -Reload-'
 
 const formatTime = (seconds) => {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
@@ -61,16 +61,20 @@ export default function TrackPlayer() {
       setPlaying(false)
       setTime(Number.isFinite(audio.duration) ? audio.duration : 0)
     }
+    const start = () => {
+      if (cancel || !audio.paused) return
+      audio.play().catch(() => {
+        if (!cancel) setPlaying(false)
+      })
+    }
     audio.addEventListener('play', onPlay)
     audio.addEventListener('pause', onPause)
     audio.addEventListener('timeupdate', onTime)
     audio.addEventListener('loadedmetadata', onMeta)
     audio.addEventListener('durationchange', onMeta)
+    audio.addEventListener('canplay', start)
     audio.addEventListener('ended', onEnded)
-
-    audio.play().catch(() => {
-      if (!cancel) setPlaying(false)
-    })
+    start()
 
     return () => {
       cancel = true
@@ -80,6 +84,7 @@ export default function TrackPlayer() {
       audio.removeEventListener('timeupdate', onTime)
       audio.removeEventListener('loadedmetadata', onMeta)
       audio.removeEventListener('durationchange', onMeta)
+      audio.removeEventListener('canplay', start)
       audio.removeEventListener('ended', onEnded)
     }
   }, [])
@@ -137,7 +142,7 @@ export default function TrackPlayer() {
           <IconNext />
         </button>
       </div>
-      <audio ref={audioRef} className="track-player__audio" src={TRACK_SRC} preload="auto" />
+      <audio ref={audioRef} className="track-player__audio" src={TRACK_SRC} preload="auto" autoPlay />
     </div>
   )
 }

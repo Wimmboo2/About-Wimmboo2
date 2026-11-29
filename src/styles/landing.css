@@ -149,7 +149,7 @@
   z-index: 20;
   right: max(20px, env(safe-area-inset-right));
   bottom: max(20px, env(safe-area-inset-bottom));
-  width: min(540px, calc(100vw - 32px));
+  width: min(620px, calc(100vw - 32px));
   display: flex;
   align-items: center;
   gap: 12px;
@@ -258,15 +258,15 @@
   display: flex;
   align-items: center;
   flex: none;
-  gap: 2px;
-  margin-left: 4px;
+  gap: 6px;
+  margin-left: 6px;
 }
 
 .track-player__btn {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 32px;
+  width: 40px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -275,14 +275,14 @@
 }
 
 .track-player__btn svg {
-  width: 16px;
-  height: 16px;
+  width: 28px;
+  height: 28px;
   display: block;
 }
 
 .track-player__btn--play svg {
-  width: 18px;
-  height: 18px;
+  width: 32px;
+  height: 32px;
 }
 
 .track-player__btn:hover {
@@ -307,12 +307,31 @@
   .track-player {
     right: max(12px, env(safe-area-inset-right));
     bottom: max(12px, env(safe-area-inset-bottom));
-    width: min(540px, calc(100vw - 24px));
+    width: min(620px, calc(100vw - 24px));
     gap: 10px;
     padding: 7px 10px 7px 7px;
   }
   .track-player__art {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
+  }
+  .track-player__title {
+    font-size: 13px;
+  }
+  .track-player__btn {
+    width: 32px;
+    height: 36px;
+  }
+  .track-player__btn svg {
+    width: 22px;
+    height: 22px;
+  }
+  .track-player__btn--play svg {
+    width: 26px;
+    height: 26px;
+  }
+  .track-player__controls {
+    gap: 2px;
+    margin-left: 2px;
   }
 }
