@@ -258,15 +258,15 @@
   display: flex;
   align-items: center;
   flex: none;
-  gap: 6px;
-  margin-left: 6px;
+  gap: 0;
+  margin-left: 2px;
 }
 
 .track-player__btn {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 44px;
+  width: 28px;
+  height: 32px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -275,14 +275,14 @@
 }
 
 .track-player__btn svg {
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
   display: block;
 }
 
 .track-player__btn--play svg {
-  width: 32px;
-  height: 32px;
+  width: 20px;
+  height: 20px;
 }
 
 .track-player__btn:hover {
@@ -317,21 +317,5 @@
   }
   .track-player__title {
     font-size: 13px;
-  }
-  .track-player__btn {
-    width: 32px;
-    height: 36px;
-  }
-  .track-player__btn svg {
-    width: 22px;
-    height: 22px;
-  }
-  .track-player__btn--play svg {
-    width: 26px;
-    height: 26px;
-  }
-  .track-player__controls {
-    gap: 2px;
-    margin-left: 2px;
   }
 }
